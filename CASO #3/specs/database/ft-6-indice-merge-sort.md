@@ -59,6 +59,7 @@ status: approved
   - `src/powerband/model/IndexEntry.java`
   - `src/powerband/util/IConstants.java`
 - Se reutilizan `RecordingStorage.encodeName` / `decodeName`; los nombres se comparan ya decodificados con `String.compareTo`.
+- Se distinguen mayúsculas y minúsculas: una canción con mayúsculas puede ser diferente a una con minúsculas, así que se tratan como nombres distintos. El ordenamiento y la búsqueda binaria usan la misma comparación (`String.compareTo`) para que la búsqueda no se pierda.
 - `add`:
   1. Escribe el registro nuevo al final de `recordings.index` (`RandomAccessFile`, modo `rw`; crea la carpeta si falta).
   2. Llama `sort()` (privado).

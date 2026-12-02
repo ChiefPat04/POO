@@ -63,6 +63,7 @@ status: approved
 - Claves nuevas en `IConstants`:
   - `PLAYER_THREAD_NAME`, `PLAYER_STOP_TIMEOUT_MS` (1000), `PLAYER_NO_WAIT_MS` (0).
   - `PLAYER_TIMING_TOLERANCE_MS` (30) — solo lo usan las pruebas, pero va en `IConstants` como todo valor.
+  - Se deja en 30 ms porque con más margen las pruebas aceptarían notas que suenan a destiempo o una encima de otra, y eso se escucha.
   - Mensajes: `ERR_RECORDING_NOT_FOUND`, `ERR_ALREADY_PLAYING`, `ERR_PLAYER_SEND`, `ERR_PLAYER_READ`, `ERR_NULL_HEADER`, `ERR_NULL_LIBRARY_DEPENDENCY`.
 
 ## Implementation guidelines
