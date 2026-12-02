@@ -34,7 +34,7 @@ status: approved
 - El orden distingue mayúsculas de minúsculas como `String.compareTo` (`"Cancion1"` < `"cancion1"`); ambos nombres pueden estar a la vez.
 - `find` devuelve la posición correcta del primero, el del medio, el último y cada uno de muchos registros; un nombre que no está → `Optional.empty()`; índice vacío o inexistente → `Optional.empty()`.
 - Al terminar `add` (bien o con error) no queda ningún archivo temporal en la carpeta.
-- Los 4 temporales se usan en cada ordenamiento con 2 o más registros.
+- `readEntry` con una posición fuera del índice (negativa o ≥ `count()`) lanza `IllegalArgumentException`.
 - Con `Recorder` real: después de `save`, `find(nombre)` da una posición donde `RecordingStorage.readHeader` lee ese mismo nombre.
 
 ## Assets
@@ -59,6 +59,7 @@ status: approved
   - `src/powerband/model/IndexEntry.java`
   - `src/powerband/util/IConstants.java`
 - Se reutilizan `RecordingStorage.encodeName` / `decodeName`; los nombres se comparan ya decodificados con `String.compareTo`.
+- Se distinguen mayúsculas y minúsculas: una canción con mayúsculas puede ser diferente a una con minúsculas, así que se tratan como nombres distintos. El ordenamiento y la búsqueda binaria usan la misma comparación (`String.compareTo`) para que la búsqueda no se pierda.
 - `add`:
   1. Escribe el registro nuevo al final de `recordings.index` (`RandomAccessFile`, modo `rw`; crea la carpeta si falta).
   2. Llama `sort()` (privado).
@@ -77,6 +78,7 @@ status: approved
 - Todos los métodos públicos son `synchronized`.
 - Todo stream y archivo con try-with-resources. Nunca `catch` vacío.
 - Parámetros con prefijo `p`; campos `private`; ningún literal fuera de `IConstants`.
+- Limitación conocida: `Recorder.save` escribe la grabación en `recordings.music` y `recordings.list` antes de llamar `add`. Si `add` falla, la grabación queda en la lista pero no se puede cargar por nombre hasta reconstruir el índice.
 - Fuera de alcance: reconstruir el índice desde `recordings.music`, borrar grabaciones, conectar `RecordingIndex` al `Recorder` en `PowerBandMain` (lo hace ft-8), cargar y reproducir (ft-7).
 
 ## Business workflow

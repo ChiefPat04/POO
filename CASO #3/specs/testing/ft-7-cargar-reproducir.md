@@ -37,6 +37,7 @@ status: approved
   - `stopTurnsOffHeldOrganNotes`: grabación con `organOn` en 0 ms y `organOff` en 2000 ms; `stop` a los 100 ms → llega un `NOTE_OFF` de esa nota, no llega nada más de la grabación y el listener se llamó.
   - `startWhilePlayingThrows`.
   - `stopWithoutPlayingDoesNotFail`.
+  - `nullHeaderThrows`: `play(null)` y `start(null)` lanzan `IllegalArgumentException` y `isPlaying()` sigue en `false`.
   - `sendFailureDoesNotStopPlayback`: el comando del bajo lanza `SynthConnectionException`; los comandos de piano siguientes igual llegan.
 - Ninguna prueba depende de `scsynth`.
 

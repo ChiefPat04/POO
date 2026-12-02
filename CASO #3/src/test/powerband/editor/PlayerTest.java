@@ -185,6 +185,13 @@ class PlayerTest {
     }
 
     @Test
+    void nullHeaderThrows() {
+        assertThrows(IllegalArgumentException.class, () -> player.play(null));
+        assertThrows(IllegalArgumentException.class, () -> player.start(null));
+        assertFalse(player.isPlaying());
+    }
+
+    @Test
     void sendFailureDoesNotStopPlayback() throws Exception {
         bass.setFailing(true);
         RecordingHeader header = files.save("Falla",

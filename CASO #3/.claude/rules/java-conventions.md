@@ -16,3 +16,4 @@ paths:
 - Close every stream, file and socket with try-with-resources.
 - Persistence of recordings uses only binary I/O (`RandomAccessFile`, `DataInputStream`, `DataOutputStream` and their relatives) with fixed-size records.
 - Never load the recordings index or the recordings themselves into an array or collection in memory to sort or search them. Sorting (Balanced Merge Sort) and searching (binary search) happen on files on disk.
+- Every hardware device (camera, microphone, gamepad) goes behind an interface (`IFrameSource`, `IAudioSource`, `IGamepadReader`) so the instruments can be tested without the hardware.
