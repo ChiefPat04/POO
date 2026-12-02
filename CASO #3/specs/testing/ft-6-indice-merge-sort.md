@@ -34,6 +34,7 @@ status: approved
   - `findsFirstMiddleAndLast`.
   - `findsEveryEntryOfManyRecords`: 100 nombres aleatorios (semilla fija); cada uno se encuentra con su posición.
   - `missingNameIsEmpty`: nombre menor que todos, mayor que todos y uno intermedio que no está.
+  - `readEntryOutOfRangeThrows`: con 3 registros, `readEntry(-1)` y `readEntry(3)` lanzan `IllegalArgumentException`.
   - `nameWithMaxLengthIsKept`: un nombre de exactamente `NAME_LENGTH` caracteres se guarda y se encuentra.
   - `noTempFilesRemainAfterAdd`: en la carpeta solo queda `recordings.index`.
   - `failedSortLeavesIndexUnchanged`: con la carpeta de temporales sin permiso de escritura o inexistente y no creable (por ejemplo, una ruta que es un archivo), `add` lanza `StorageException` y el índice sigue igual que antes.

@@ -151,6 +151,14 @@ class RecordingIndexTest {
     }
 
     @Test
+    void readEntryOutOfRangeThrows() throws Exception {
+        addAll(List.of("a", "b", "c"));
+
+        assertThrows(IllegalArgumentException.class, () -> index.readEntry(-1L));
+        assertThrows(IllegalArgumentException.class, () -> index.readEntry(3L));
+    }
+
+    @Test
     void nameWithMaxLengthIsKept() throws Exception {
         String longName = "x".repeat(NAME_LENGTH);
         addAll(List.of("m", longName, "a"));
