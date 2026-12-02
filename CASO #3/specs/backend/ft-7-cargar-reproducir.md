@@ -42,6 +42,7 @@ status: approved
   - `stop` a mitad de la reproducción deja de enviar comandos, envía `organOff` de cada nota del órgano que quedó encendida y avisa `onPlaybackFinished`.
   - `start` con una reproducción en curso lanza `IllegalStateException`; `stop` sin reproducción no falla.
   - Si un comando falla con `SynthConnectionException`, se reporta en `System.err` y la reproducción sigue con el siguiente.
+  - `play` y `start` con encabezado `null` lanzan `IllegalArgumentException` (`ERR_NULL_HEADER`).
 
 ## Assets
 
@@ -80,7 +81,7 @@ status: approved
 - El comando de cada synth se elige por `SynthEvent.getSynth()` con un `switch` sobre `SynthType`; no hay `instanceof`.
 - Hilo: daemon, con nombre `PLAYER_THREAD_NAME`. `stop()`: interrumpe, `join(PLAYER_STOP_TIMEOUT_MS)`. Al salir de `play` (normal o interrumpido) el hilo envía `organOff` de las notas que quedaron encendidas y llama `onPlaybackFinished`.
 - `start` y `stop` usan un lock propio; `isPlaying` lee una bandera `volatile`.
-- Los comandos notifican a sus listeners como siempre, así que el monitor del editor (ft-8) ve lo que se reproduce. Que el grabador grabe o no mientras se reproduce lo decide la ventana en ft-8.
+- Los comandos notifican a sus listeners como siempre, así que el monitor del editor (ft-8) ve lo que se reproduce. No se graba mientras se reproduce: en ft-8 `EditorController` solo permite grabar o reproducir desde el estado `IDLE`, así que las dos cosas nunca pasan a la vez.
 - `SynthConnectionException` dentro del hilo se reporta con `ERR_PLAYER_SEND` y sigue; `StorageException` corta la reproducción y se reporta con `ERR_PLAYER_READ`. Nunca `catch` vacío.
 - Parámetros con prefijo `p`; campos `private`; ningún literal fuera de `IConstants`.
 - Fuera de alcance: pausa y reanudar, velocidad, reproducir varias a la vez, la ventana y los botones (ft-8).
